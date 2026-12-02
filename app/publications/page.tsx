@@ -51,12 +51,21 @@ function PubThumb({ src }: { src: string }) {
   );
 }
 
+function TextThumb({ text }: { text: string }) {
+  return (
+    <div className="w-full sm:w-52 shrink-0 rounded-lg overflow-hidden border border-teal-100 aspect-video bg-gradient-to-br from-teal-50 via-white to-coral-50 flex flex-col items-center justify-center gap-1">
+      <span className="text-3xl leading-none" aria-hidden>📄</span>
+      <span className="text-sm font-bold uppercase tracking-[0.12em] text-teal-600">{text}</span>
+    </div>
+  );
+}
+
 function PubItem({ pub, index }: { pub: Publication; index: number }) {
   const thumb = pub.thumbnail ?? DEFAULT_THUMB;
   return (
     <AnimatedSection delay={index * 0.04}>
       <div className="flex flex-col sm:flex-row gap-4 py-5 border-b border-slate-100 last:border-0 hover:bg-slate-50/50 -mx-4 px-4 rounded-xl transition-colors">
-        <PubThumb src={thumb} />
+        {pub.thumbnailText && !pub.thumbnail ? <TextThumb text={pub.thumbnailText} /> : <PubThumb src={thumb} />}
         <div className="flex-1 min-w-0">
           {(typeTag[pub.type] || pub.award) && (
             <div className="mb-1 flex flex-wrap items-center gap-1.5">

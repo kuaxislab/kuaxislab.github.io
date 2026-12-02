@@ -18,18 +18,29 @@ export interface Publication {
   type: PubType;
   note?: string;
   thumbnail?: string;
+  thumbnailText?: string;
   slug?: string;
   press?: { outlet: string; href: string }[];
 }
 
 export const underReview = {
-  count: 6,
-  breakdown: "5 CHI papers and 1 IEEE VR paper",
+  count: 5,
+  breakdown: "4 CHI papers and 1 Medical Journal paper",
 };
 
 export const publications: Publication[] = [
-  // ── Under Review ────────────────────────────────────────────────────────
-
+  // ── 2027 ────────────────────────────────────────────────────────────────
+  {
+    title:
+      "Weight Illusion in VR",
+    authors:
+      "Mingyu Kim et al",
+    venue: "IEEE VR 2027",
+    year: 2027,
+    note: "Conditionally Accepted",
+    type: "conference",
+    thumbnailText: "Just Accepted",
+  },
   // ── 2026 ────────────────────────────────────────────────────────────────
   {
     title:
