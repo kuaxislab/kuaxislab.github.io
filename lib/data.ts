@@ -34,12 +34,12 @@ export const publications: Publication[] = [
     title:
       "Weight Illusion in VR",
     authors:
-      "Mingyu Kim et al",
+      "Mingyu Kim et al.",
     venue: "IEEE VR 2027",
     year: 2027,
     note: "Conditionally Accepted",
     type: "conference",
-    thumbnailText: "Just Accepted",
+    thumbnailText: "Accepted",
   },
   // ── 2026 ────────────────────────────────────────────────────────────────
   {
@@ -485,6 +485,14 @@ export interface NewsItem {
 
 export const news: NewsItem[] = [
   // ── 2026 ────────────────────────────────────────────────────────────────
+   {
+    date: "December 2026",
+    year: 2026,
+    description:
+      "A paper was conditionally accepted to IEEE VR 2027.",
+    type: "paper",
+    image: "/images/news/news_2027_vr.png",
+  },
   {
     date: "November 2026",
     year: 2026,
