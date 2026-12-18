@@ -11,6 +11,7 @@ export type PubType = "journal" | "conference" | "workshop" | "poster" | "demo";
 export interface Publication {
   title: string;
   authors: string;
+  authorNote?: string;
   venue: string;
   year: number | "Under Review";
   doi?: string;
@@ -24,12 +25,46 @@ export interface Publication {
 }
 
 export const underReview = {
-  count: 5,
-  breakdown: "4 CHI papers and 1 Medical Journal paper",
+  count: 3,
+  breakdown: "3 Journal papers",
 };
 
 export const publications: Publication[] = [
   // ── 2027 ────────────────────────────────────────────────────────────────
+  {
+    title:
+      "Afford2Hap: Generating Multimodal Haptic Feedback from Object Affordances for VR Interactions",
+    authors:
+      "Hyeseong Jin*, Jaehyeong Hwang*, Chaeyong Park",
+    authorNote: "* Equal contribution",
+    venue: "ACM CHI 2027",
+    year: 2027,
+    note: "Accepted",
+    type: "conference",
+    thumbnailText: "Accepted",
+  },
+  {
+    title:
+      "Tactimation Button: State-representing Button Control with Spatio-temporal Tactile Feedback Surface",
+    authors:
+      "Yeonsu Kim, Chaeyong Park, Geehyuk Lee",
+    venue: "ACM CHI 2027",
+    year: 2027,
+    note: "Accepted",
+    type: "conference",
+    thumbnailText: "Accepted",
+  },
+  {
+    title:
+      "Beyond Basic Gaze: Ocular Kinematics for Cybersickness Prediction and Mitigation in Virtual Reality",
+    authors:
+      "Jungha Kim, Chaeyong Park, Sun-Uk Lee, Taishi Sawabe, Sora Harada, Gerard Jounghyun Kim",
+    venue: "ACM CHI 2027",
+    year: 2027,
+    note: "Accepted",
+    type: "conference",
+    thumbnailText: "Accepted",
+  },
   {
     title:
       "Weight Illusion in VR",
@@ -485,7 +520,20 @@ export interface NewsItem {
 
 export const news: NewsItem[] = [
   // ── 2026 ────────────────────────────────────────────────────────────────
-   {
+  {
+    date: "December 2026",
+    year: 2026,
+    description:
+      "Three papers were accepted to ACM CHI 2027. Congratulations to everyone involved! See you in Pittsburgh!",
+    type: "paper",
+    image: "/images/news/news_2027_chi.png",
+    papers: [
+      "Afford2Hap: Generating Multimodal Haptic Feedback from Object Affordances for VR Interactions",
+      "Tactimation Button: State-representing Button Control with Spatio-temporal Tactile Feedback Surface",
+      "Beyond Basic Gaze: Ocular Kinematics for Cybersickness Prediction and Mitigation in Virtual Reality",
+    ],
+  },
+  {
     date: "December 2026",
     year: 2026,
     description:

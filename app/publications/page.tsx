@@ -113,7 +113,7 @@ function PubItem({ pub, index }: { pub: Publication; index: number }) {
               </span>
             )}
           </div>
-          <p className="text-base text-slate-500 mb-1.5">{pub.authors}</p>
+          <p className="text-base text-slate-500 mb-1.5">{pub.authors}{pub.authorNote && <span className="ml-2 text-xs text-slate-400">({pub.authorNote})</span>}</p>
           <div className="flex flex-wrap items-center gap-2">
             <span className={`font-medium italic text-sm ${venueColor}`}>{pub.venue}</span>
             {pub.note && <span className="badge badge-slate">{pub.note}</span>}
