@@ -41,7 +41,7 @@ export const publications: Publication[] = [
     year: 2027,
     note: "Accepted",
     type: "conference",
-    thumbnailText: "Accepted",
+    thumbnail: "/images/publications/2027_chi_a.png",
   },
   {
     title:
@@ -52,7 +52,7 @@ export const publications: Publication[] = [
     year: 2027,
     note: "Accepted",
     type: "conference",
-    thumbnailText: "Accepted",
+    thumbnail: "/images/publications/2027_chi_b.png",
   },
   {
     title:
@@ -63,7 +63,7 @@ export const publications: Publication[] = [
     year: 2027,
     note: "Accepted",
     type: "conference",
-    thumbnailText: "Accepted",
+    thumbnail: "/images/publications/2027_chi_c.png",
   },
   {
     title:
