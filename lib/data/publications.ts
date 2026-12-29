@@ -39,7 +39,7 @@ export const publications: Publication[] = [
     authorNote: "* Equal contribution",
     venue: "ACM CHI 2027",
     year: 2027,
-    doi: "https://doi.org/10.1145/3856830.3876181",
+    // doi: "https://doi.org/10.1145/3856830.3876181", // restore once the paper is online
     note: "Accepted",
     type: "conference",
     thumbnail: "/images/publications/2027_chi_a.png",

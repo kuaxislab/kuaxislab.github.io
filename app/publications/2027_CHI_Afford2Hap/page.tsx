@@ -16,8 +16,9 @@ const paper = {
   affiliations: [{ id: "1", name: "Korea University" }],
   venueShort: "ACM CHI 2027",
   year: 2027,
-  doi: "https://doi.org/10.1145/3856830.3876181",
-  demo: "https://afford2hap-demo.netlify.app/",
+  // Restore the Paper / Live Demo links once the paper is online:
+  // doi: "https://doi.org/10.1145/3856830.3876181",
+  // demo: "https://afford2hap-demo.netlify.app/",
   abstract: `While automated haptic authoring has progressed, existing methods remain largely confined to vibrotactile feedback. However, realistic virtual reality (VR) interactions require multimodal sensations combining vibration, impact, airflow, and thermal feedback. To reduce the effort of authoring such feedback, we introduce Afford2Hap, a framework that automatically generates multimodal haptic effects from object–affordance pairs. First, we establish an interaction affordance taxonomy for VR handheld objects and conduct a user study (N = 80) to construct a personalized predictive model mapping object–affordance inputs to expected multimodal haptic configurations. Second, a follow-up experiment investigates perceptual mismatches arising during physical rendering, from which we formulate refinement rules to correct recurring ones. Finally, in a VR user study, Afford2Hap was rated higher than vibration-only and unpersonalized, unrefined multimodal baselines. Our work demonstrates a practical foundation for multimodal haptic authoring based on object–affordance pairs, toward scalable, high-fidelity tactile rendering in VR.`,
 };
 
@@ -92,8 +93,7 @@ const bibtex = `@inproceedings{Jin2027:afford2hap,
     series    = {CHI '27},
     year      = {2027},
     publisher = {Association for Computing Machinery},
-    address   = {New York, NY, USA},
-    doi       = {10.1145/3856830.3876181}
+    address   = {New York, NY, USA}
 }`;
 
 function CopyBibtex() {
@@ -215,12 +215,12 @@ export default function Afford2HapPage() {
           </div>
 
           <div className="flex flex-wrap gap-3">
-            <a href={paper.doi} target="_blank" rel="noopener noreferrer" className="btn-primary">
-              <ExternalLink size={15} /> Paper (DOI)
-            </a>
-            <a href={paper.demo} target="_blank" rel="noopener noreferrer" className="btn-secondary">
-              <PlayCircle size={15} /> Live Demo
-            </a>
+            <button type="button" disabled className="btn-primary opacity-50 cursor-not-allowed">
+              <ExternalLink size={15} /> Paper (Coming Soon)
+            </button>
+            <button type="button" disabled className="btn-secondary opacity-50 cursor-not-allowed">
+              <PlayCircle size={15} /> Live Demo (Coming Soon)
+            </button>
           </div>
         </motion.div>
       </section>
