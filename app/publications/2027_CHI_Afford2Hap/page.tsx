@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Copy, Check, ArrowLeft, ExternalLink, PlayCircle } from "lucide-react";
+import { Copy, Check, ArrowLeft, ExternalLink, PlayCircle, Github } from "lucide-react";
 import { motion } from "framer-motion";
 import { AnimatedSection } from "@/components/AnimatedSection";
 
@@ -16,9 +16,10 @@ const paper = {
   affiliations: [{ id: "1", name: "Korea University" }],
   venueShort: "ACM CHI 2027",
   year: 2027,
-  // Restore the Paper / Live Demo links once the paper is online:
+  // Restore the Paper link once the paper is online:
   // doi: "https://doi.org/10.1145/3856830.3876181",
-  // demo: "https://afford2hap-demo.netlify.app/",
+  demo: "/publications/2027_CHI_Afford2Hap/demo/",
+  github: "https://github.com/kuaxislab/afford2hap",
   abstract: `While automated haptic authoring has progressed, existing methods remain largely confined to vibrotactile feedback. However, realistic virtual reality (VR) interactions require multimodal sensations combining vibration, impact, airflow, and thermal feedback. To reduce the effort of authoring such feedback, we introduce Afford2Hap, a framework that automatically generates multimodal haptic effects from object–affordance pairs. First, we establish an interaction affordance taxonomy for VR handheld objects and conduct a user study (N = 80) to construct a personalized predictive model mapping object–affordance inputs to expected multimodal haptic configurations. Second, a follow-up experiment investigates perceptual mismatches arising during physical rendering, from which we formulate refinement rules to correct recurring ones. Finally, in a VR user study, Afford2Hap was rated higher than vibration-only and unpersonalized, unrefined multimodal baselines. Our work demonstrates a practical foundation for multimodal haptic authoring based on object–affordance pairs, toward scalable, high-fidelity tactile rendering in VR.`,
 };
 
@@ -218,9 +219,12 @@ export default function Afford2HapPage() {
             <button type="button" disabled className="btn-primary opacity-50 cursor-not-allowed">
               <ExternalLink size={15} /> Paper (Coming Soon)
             </button>
-            <button type="button" disabled className="btn-secondary opacity-50 cursor-not-allowed">
-              <PlayCircle size={15} /> Live Demo (Coming Soon)
-            </button>
+            <a href={paper.demo} target="_blank" rel="noopener" className="btn-secondary">
+              <PlayCircle size={15} /> Live Demo
+            </a>
+            <a href={paper.github} target="_blank" rel="noopener noreferrer" className="btn-secondary">
+              <Github size={15} /> GitHub
+            </a>
           </div>
         </motion.div>
       </section>

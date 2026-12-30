@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Afford2Hap</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <div id="app">
+    <header class="hero">
+      <h1>Afford2Hap</h1>
+      <p class="lede">Afford2Hap predicts which haptic sensations a person expects from a handheld
+        interaction. Give it an object–affordance pair such as <em>(hair dryer, blow)</em> and it
+        returns the modality composition — vibration, impact, airflow and thermal, each on or off
+        with a probability.</p>
+      <ul class="legend">
+        <li class="v"><i></i>Vibration</li>
+        <li class="i"><i></i>Impact</li>
+        <li class="w"><i></i>Airflow</li>
+        <li class="t"><i></i>Thermal</li>
+      </ul>
+    </header>
+
+    <section class="pane" id="gen">
+      <header><h2>Try it</h2></header>
+      <div class="body">
+        <label>Object<input id="obj" placeholder="hair dryer" maxlength="200"></label>
+        <label>Affordance<input id="aff" placeholder="blow" maxlength="100"></label>
+        <button id="shuffle" class="ghost" title="Random measured pair">Shuffle</button>
+        <button id="run" disabled>Predict</button>
+        <div class="request-status" id="request-status" role="status" aria-live="polite" hidden>
+          <span class="request-spinner" aria-hidden="true"></span>
+          <span class="request-status-copy">
+            <strong id="request-status-title"></strong>
+            <span id="request-status-text"></span>
+          </span>
+          <button id="retry-startup" class="retry-startup" hidden>Retry loading</button>
+        </div>
+        <div class="usage-note">
+          <span>When you select Predict, we save the submitted object and action with a random browser ID
+            for admin review for 30 days. We also keep visit IPs, referral and usage data for 30 days
+            and cache AI responses. Please avoid personal information.</span>
+          <span class="quota" id="quota"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="pane" id="detail" hidden>
+      <header><h2>Modality Configuration</h2></header>
+      <div class="body" id="channels" aria-live="polite"></div>
+    </section>
+
+    <section class="pane" id="pipe">
+      <header><h2>Afford2Hap Model</h2></header>
+      <div class="body">
+        <ol class="stages" id="stages">
+          <li><span class="tag">1</span><span class="ttl">Match</span>
+            <span class="dsc">The (O, A) pair is looked up against 434 measured interactions. How well it matches sets the weight α.</span></li>
+          <li><span class="tag">2</span><span class="ttl">Predict</span>
+            <span class="dsc">Measured responses and the object's physical attributes are fused per channel: p = α·p_data + (1−α)·p_attr.</span></li>
+          <li><span class="tag">3</span><span class="ttl">Refine</span>
+            <span class="dsc">Rules set thermal polarity and withdraw a channel the object is not actually producing.</span></li>
+          <li><span class="tag">4</span><span class="ttl">Result</span>
+            <span class="dsc">The predicted channel combination and probabilities are shown below.</span></li>
+        </ol>
+        <figure class="fig"><img src="pipeline.png" alt="Afford2Hap pipeline" loading="lazy"></figure>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
